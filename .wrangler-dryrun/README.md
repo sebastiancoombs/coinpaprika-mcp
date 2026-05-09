@@ -1,0 +1,1 @@
+This folder contains the built output assets for the worker "coinpaprika-mcp" generated at 2026-05-09T02:09:34.494Z.

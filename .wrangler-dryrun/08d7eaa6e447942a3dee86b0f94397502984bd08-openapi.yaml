@@ -1,0 +1,73 @@
+openapi: 3.1.0
+info:
+  title: Coinpaprika Crypto Market MCP
+  version: 0.1.0
+  description: |
+    Pay-per-call MCP for Coinpaprika's free crypto market API (coins, tickers, exchanges, global stats — no API key on free tier). USDC on Base via x402.
+  contact:
+    email: hello@money-tree.xyz
+servers:
+  - url: https://coinpaprika-mcp.mtree.workers.dev
+paths:
+  /v1/coins:
+    post:
+      summary: Full crypto coin universe (id, name, symbol, rank, type) — Coinpaprika /v1/coins
+      operationId: coins_list
+      x-x402-price-usd: 0.005
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                search: { type: string, example: "bitcoin" }
+                limit: { type: integer, example: 200 }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /v1/ticker:
+    post:
+      summary: Live ticker (price, volume, market cap, % changes) for a coin id. $0.005.
+      operationId: ticker
+      x-x402-price-usd: 0.005
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                coin_id: { type: string, example: "btc-bitcoin" }
+                quotes: { type: string, example: "USD" }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /v1/global:
+    post:
+      summary: Global crypto market stats (total market cap, 24h volume, BTC dominance, active 
+      operationId: global_stats
+      x-x402-price-usd: 0.005
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                {}
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /healthz:
+    get:
+      summary: Liveness probe (unpaid)
+      operationId: healthz
+      responses:
+        '200': { description: Service is live }
+  /mcp:
+    post:
+      summary: MCP Streamable HTTP transport (JSON-RPC 2.0; unpaid catalog discovery)
+      operationId: mcpRpc
+      responses:
+        '200': { description: JSON-RPC response }
